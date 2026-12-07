@@ -1,19 +1,19 @@
 # rest-api-showup
 
-Testy REST API w Javie (Maven + JUnit 5) z użyciem Playwright `APIRequestContext`.
-Domyślnie testowane jest https://jsonplaceholder.typicode.com.
+REST API tests in Java (Maven + JUnit 5) using Playwright's `APIRequestContext`.
+By default the tests run against https://jsonplaceholder.typicode.com.
 
-## Uruchomienie
+## Running
 
 ```
 mvn test
-mvn test -DbaseUrl=http://localhost:8080   # inne API
+mvn test -DbaseUrl=http://localhost:8080   # another API
 ```
 
-Przeglądarki nie są pobierane (`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` w surefire) — do testów API nie są potrzebne.
+Browsers are not downloaded (`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` is set in surefire), since API tests don't need them.
 
-## Struktura
+## Structure
 
-- `BaseApiTest` – tworzy Playwright i `APIRequestContext` (base URL, nagłówki), zamyka je po testach
-- `PostsApiTest` – przykładowe testy GET / POST / PUT / DELETE oraz 404
-- `model/Post` – POJO do (de)serializacji JSON przez Gson
+- `BaseApiTest` creates Playwright and the `APIRequestContext` (base URL, headers) and closes them after the tests.
+- `PostsApiTest` has example GET, POST, PUT and DELETE tests, plus a 404 case.
+- `model/Post` is a POJO that Gson serializes to and from JSON.
